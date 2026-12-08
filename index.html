@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaniVision-Helfer</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #78350f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.4rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    header h1 {
+      font-size: 1.8rem;
+      letter-spacing: -0.01em;
+    }
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      margin-top: 0.25rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    .section-heading {
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+
+    /* GROSSE START-KACHELN */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .big-tile {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 190px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .big-tile:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.15);
+    }
+    .tile-icon {
+      font-size: 3.2rem;
+      margin-bottom: 0.75rem;
+      line-height: 1;
+    }
+    .tile-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .tile-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    /* UNTERTHEMEN-KACHELN */
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .sub-tile {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: all 0.15s ease;
+    }
+    .sub-tile:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+    .sub-tile-text h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sub-tile-text p {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    .arrow-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    /* ZURÜCK-BUTTON */
+    .top-bar {
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-back {
+      background: var(--card);
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.65rem 1.1rem;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .btn-back:hover {
+      border-color: var(--text);
+    }
+
+    /* SCHRITT-FÜR-SCHRITT KARTE */
+    .step-card {
+      background: var(--card);
+      border: 3px solid var(--primary);
+      border-radius: 20px;
+      padding: 2rem 1.75rem;
+      max-width: 680px;
+      margin: 0 auto;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    }
+    .step-counter {
+      display: inline-block;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .step-headline {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+    .where-box {
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.1rem;
+      font-size: 1.02rem;
+    }
+    .where-box strong {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .what-text {
+      font-size: 1.18rem;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+    .warn-box {
+      background: var(--warn-bg);
+      border-left: 5px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-done {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 1.15rem 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+      transition: background 0.15s ease;
+    }
+    .btn-done:hover {
+      background: var(--green-dark);
+    }
+
+    .step-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    .link-small {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* FERTIG-KARTE */
+    .finish-card {
+      background: var(--card);
+      border: 3px solid var(--green);
+      border-radius: 20px;
+      padding: 2.5rem 1.75rem;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .finish-card .big-check {
+      font-size: 4rem;
+      margin-bottom: 0.5rem;
+    }
+    .finish-card h2 {
+      font-size: 1.7rem;
+      margin-bottom: 0.5rem;
+    }
+    .finish-card p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    /* KLEINER LINK UNTEN FÜR NEUE ANLEITUNG */
+    .admin-footer {
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .admin-btn {
+      background: none;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* EDITOR */
+    .editor-box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.65rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      margin-top: 0.75rem;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      color: var(--primary-dark);
+      border-radius: 12px;
+      padding: 0.7rem 1.1rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f0fdfa; }
+    .btn-danger {
+      background: var(--card);
+      border: 2px solid #fca5a5;
+      color: #b91c1c;
+      border-radius: 12px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+    .info-box {
+      background: #ecfdf5;
+      border-left: 5px solid var(--green);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+    .own-list { margin-top: 1.75rem; }
+    .own-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.6rem;
+    }
+    .own-badge {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🧭 SaniVision-Helfer</h1>
+  <p>Einfach Thema antippen und Schritt für Schritt nachmachen</p>
+</header>
+
+<div class="container">
+
+  <!-- ANSICHT 1: STARTBILDSCHIRM MIT GROSSEN KACHELN -->
+  <section id="view-home">
+    <div class="section-heading">Was möchtest du gerade machen?</div>
+    <div class="tile-grid" id="mainTilesGrid"></div>
+
+    <div class="admin-footer">
+      <button class="admin-btn" onclick="openEditor()">+ Neuen Ablauf hinzufügen (für GitHub)</button>
+    </div>
+  </section>
+
+  <!-- ANSICHT 2: UNTERPUNKTE AUSWÄHLEN -->
+  <section id="view-subtopics" class="hidden">
+    <div class="top-bar">
+      <button class="btn-back" onclick="goHome()">← Zurück zum Start</button>
+    </div>
+    <div class="section-heading" id="subCategoryTitle">Bereich</div>
+    <div class="sub-grid" id="subTilesGrid"></div>
+  </section>
+
+  <!-- ANSICHT 3: AKTIVER SCHRITT -->
+  <section id="view-step" class="hidden">
+    <div class="top-bar">
+      <button class="btn-back" onclick="backToSubtopics()">← Zurück zur Auswahl</button>
+      <span style="font-weight:700; color:var(--muted);" id="stepTopicLabel">Thema</span>
+    </div>
+
+    <div class="step-card" id="stepCardBox">
+      <div class="step-counter" id="stepCounterBadge">Schritt 1 von 4</div>
+      <div class="step-headline" id="stepTitle">Überschrift</div>
+
+      <div class="where-box">
+        <strong>Wo klicken in SaniVision?</strong>
+        <span id="stepWhere">Menüpfad</span>
+      </div>
+
+      <div class="what-text" id="stepWhat">Was genau tun?</div>
+
+      <div class="warn-box hidden" id="stepWarn"></div>
+
+      <button class="btn-done" id="btnNextStep" onclick="nextStep()">✅ Habe ich gemacht – Weiter</button>
+
+      <div class="step-footer-nav">
+        <button class="link-small" id="btnPrevStep" onclick="prevStep()">← Einen Schritt zurück</button>
+        <button class="link-small" onclick="goHome()">Abbrechen (Start)</button>
+      </div>
+    </div>
+
+    <!-- FERTIG-MELDUNG -->
+    <div class="finish-card hidden" id="finishCardBox">
+      <div class="big-check">🎉</div>
+      <h2>Fertig! Alles erledigt.</h2>
+      <p>Du hast alle Schritte erfolgreich in SaniVision durchgeführt.</p>
+      <button class="btn-done" onclick="goHome()">🏠 Zurück zum Startbildschirm</button>
+    </div>
+  </section>
+
+  <!-- ANSICHT 4: EINFACHER EDITOR -->
+  <section id="view-editor" class="hidden">
+    <div class="top-bar">
+      <button class="btn-back" onclick="goHome()">← Zurück zum Start</button>
+    </div>
+    <div class="editor-box">
+      <h2 style="margin-bottom:1rem;">➕ Neuen Ablauf anlegen</h2>
+      <div class="form-group">
+        <label>Haupt-Kachel wählen</label>
+        <select id="edCat"></select>
+      </div>
+      <div class="form-group">
+        <label>Name des Unterpunkts</label>
+        <input type="text" id="edTitle" placeholder="z. B. Kassenrezept eingeben" />
+      </div>
+      <div class="form-group">
+        <label>Kurzer Untertitel</label>
+        <input type="text" id="edSub" placeholder="z. B. Wenn ein Kunde mit Rezept kommt" />
+      </div>
+      <div class="form-group">
+        <label>Schritte (pro Zeile: <code>Überschrift | Wo klicken? | Was tun? | Warnung (optional)</code>)</label>
+        <textarea id="edSteps" rows="5" placeholder="Kunde suchen | Verkauf → Kunden | Karte einlesen oder Namen eintippen. | &#10;Artikel eingeben | Auftrag → Positionen | Nummer vom Rezept abtippen. | Rezeptdatum prüfen!"></textarea>
+      </div>
+      <button class="btn-done" onclick="saveNewFlow()">💾 Speichern</button>
+
+      <div id="edExportBox" class="hidden" style="margin-top:1.25rem;">
+        <div class="info-box" id="edSavedMsg">✅ Gespeichert. Der Ablauf bleibt in diesem Browser erhalten, auch nach dem Neuladen.</div>
+        <strong>Code für GitHub (in <code>flows</code> einfügen):</strong>
+        <pre id="edExportCode"></pre>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="copyExportCode()" id="btnCopy">📋 Code kopieren</button>
+          <button class="btn-secondary" onclick="testLastFlow()" id="btnTest">▶ Ablauf jetzt testen</button>
+        </div>
+      </div>
+
+      <div class="own-list" id="ownListBox"></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // 1. DIE GROSSEN START-KACHELN
+  const mainCategories = [
+    { id: "verkauf", icon: "🛒", title: "Verkauf & Kasse", sub: "Rezepte, Kunden, Zuzahlung" },
+    { id: "reha", icon: "♿", title: "Rehamittel", sub: "Rollstuhl, Pflegebett, Lieferung" },
+    { id: "abrechnung", icon: "📄", title: "Abrechnung", sub: "Kostenvoranschlag & Kassen" },
+    { id: "inventur", icon: "📦", title: "Inventur & Lager", sub: "Zählen, Einlesen, Buchen" }
+  ];
+
+  // 2. EINFACHE UNTERPUNKTE & SCHRITTE
+  const flows = [
+    // VERKAUF
+    {
+      catId: "verkauf",
+      title: "Kassenrezept eingeben",
+      sub: "Kunde kommt mit einem Rezept in den Laden",
+      steps: [
+        {
+          title: "Kunden aufrufen",
+          where: "Verkauf → Auftragserfassung → Neu",
+          what: "Lies die Versichertenkarte ein oder suche den Kunden nach Name und Geburtsdatum.",
+          warn: "Schau auf das Rezept-Datum: Das Rezept darf meistens nicht älter als 28 Tage sein!"
+        },
+        {
+          title: "Artikel / Hilfsmittel eintragen",
+          where: "Auftrag → Positionen",
+          what: "Tippe die Artikelnummer oder die 10-stellige Hilfsmittelnummer vom Rezept ein.",
+          warn: ""
+        },
+        {
+          title: "Zuzahlung prüfen",
+          where: "Auftrag → Zuzahlung",
+          what: "Hat der Kunde einen Befreiungsausweis? Dann Befreiung eintragen (0 €). Sonst Zuzahlung über die Kasse kassieren.",
+          warn: ""
+        },
+        {
+          title: "Rezept unterschreiben lassen",
+          where: "Belegdruck / Rezept-Rückseite",
+          what: "Bedrucke die Rückseite vom Rezept und lass den Kunden unten mit Datum unterschreiben.",
+          warn: "Ohne Unterschrift auf der Rückseite bezahlt die Krankenkasse nicht!"
+        }
+      ]
+    },
+    {
+      catId: "verkauf",
+      title: "Kunde will besseres Modell (Aufzahlung)",
+      sub: "Kassenrezept + Kunde zahlt privat etwas dazu",
+      steps: [
+        {
+          title: "Kassenartikel normal eingeben",
+          where: "Auftrag → Positionen",
+          what: "Trage zuerst das normale Kassenprodukt ein.",
+          warn: ""
+        },
+        {
+          title: "Aufzahlung (Mehrkosten) trennen",
+          where: "Auftrag → Eigenanteil / Mehrkosten",
+          what: "Wähle das bessere Modell aus. SaniVision rechnet den privaten Aufpreis automatisch aus.",
+          warn: ""
+        },
+        {
+          title: "Mehrkosten-Zettel unterschreiben lassen",
+          where: "Drucken → Mehrkostenerklärung",
+          what: "Drucke die Erklärung aus und lass den Kunden unterschreiben, dass er den Aufpreis freiwillig zahlt.",
+          warn: "Ohne diesen unterschriebenen Zettel darfst du kein extra Geld verlangen!"
+        }
+      ]
+    },
+
+    // REHA
+    {
+      catId: "reha",
+      title: "Rollstuhl oder Pflegebett bearbeiten",
+      sub: "Von der Verordnung bis zur Auslieferung",
+      steps: [
+        {
+          title: "Prüfen, ob ein gebrauchtes Gerät im Lager ist",
+          where: "Reha-Vorgang → Lager / Pool",
+          what: "Schau im Lager nach, ob für diese Krankenkasse schon ein passendes Wiedereinsatz-Gerät da ist.",
+          warn: "Viele Kassen verbieten ein Neugerät, wenn ein gebrauchtes im Lager steht!"
+        },
+        {
+          title: "Kostenvoranschlag (eKV) an Kasse schicken",
+          where: "Vorgangsbearbeitung → eKV",
+          what: "Klicke auf eKV und sende die Anfrage digital an die Krankenkasse.",
+          warn: "Gerät noch NICHT ausliefern! Erst warten, bis die Kasse 'Ja' sagt."
+        },
+        {
+          title: "Genehmigung eintragen & Gerät bestellen",
+          where: "Reha-Vorgang → Genehmigung / Bestellung",
+          what: "Wenn die Antwort der Kasse da ist, trage die Genehmigungsnummer ein und bestelle das Gerät (oder gib es in die Werkstatt).",
+          warn: ""
+        },
+        {
+          title: "Ausliefern & Einweisung unterschreiben lassen",
+          where: "Lieferschein & Einweisungsprotokoll",
+          what: "Bei der Übergabe muss der Kunde das Einweisungsprotokoll UND die Rezept-Rückseite unterschreiben.",
+          warn: "Prüfe, ob die Seriennummer vom Gerät richtig im Auftrag steht!"
+        }
+      ]
+    },
+
+    // ABRECHNUNG
+    {
+      catId: "abrechnung",
+      title: "Kostenvoranschlag (eKV) senden",
+      sub: "Genehmigung bei der Krankenkasse anfragen",
+      steps: [
+        {
+          title: "Rezept-Daten vollständig eintippen",
+          where: "Auftragserfassung",
+          what: "Prüfe, ob Diagnose, Hilfsmittelnummer und Arztnummer eingetragen sind.",
+          warn: ""
+        },
+        {
+          title: "eKV starten und absenden",
+          where: "Vorgangsbearbeitung → eKV (opta data / azh)",
+          what: "Öffne den eKV, prüfe den Preis und klicke auf Senden.",
+          warn: ""
+        }
+      ]
+    },
+    {
+      catId: "abrechnung",
+      title: "Rezepte mit Krankenkasse abrechnen",
+      sub: "Fertige Rezepte elektronisch absenden",
+      steps: [
+        {
+          title: "Fertige Rezepte auswählen",
+          where: "Abrechnung → Kassenabrechnung / DTA",
+          what: "Wähle die Krankenkasse aus, für die du abrechnen möchtest.",
+          warn: ""
+        },
+        {
+          title: "Prüflauf starten",
+          where: "Kassenabrechnung → Prüflauf",
+          what: "Lass SaniVision prüfen, ob überall Unterschriften, Nummern und Genehmigungen eingetragen sind.",
+          warn: "Wenn ein roter Fehler erscheint, diesen zuerst im Auftrag korrigieren!"
+        },
+        {
+          title: "Abrechnung erstellen & Begleitzettel drucken",
+          where: "Kassenabrechnung → Abrechnung erstellen",
+          what: "Sende die Datei ab, drucke den Begleitzettel und lege die Papier-Rezepte für die Post bereit.",
+          warn: ""
+        }
+      ]
+    },
+
+    // INVENTUR
+    {
+      catId: "inventur",
+      title: "1. Scanner-Datei einlesen",
+      sub: "Gezählte Artikel vom Scanner in SaniVision laden",
+      steps: [
+        {
+          title: "Neue Inventur öffnen",
+          where: "Vorgangsbearbeitung → Zentrale Dienste → Inventur → Inventur erfassen → Button 'neu'",
+          what: "Trage Datum und Uhrzeit der Zählung ein, wähle die Filiale aus und vergib eine Inventur-Gruppe (z. B. 12.2026).",
+          warn: "Das Datum muss stimmen, damit Verkäufe danach richtig verrechnet werden!"
+        },
+        {
+          title: "Scanner-Datei auswählen",
+          where: "Haken 'Aus Datei einlesen?' → Cursor in 'Dateiname' → Taste F2",
+          what: "Öffne den Ordner 'Inventuren', stelle unten auf 'Alle Dateien', wähle die Datei und drücke die Tab-Taste.",
+          warn: ""
+        },
+        {
+          title: "Speichern",
+          where: "Button 'Speichern'",
+          what: "Klicke auf Speichern. SaniVision zeigt jetzt alle eingelesenen Artikel an.",
+          warn: "Wichtig: Die Zahlen sind jetzt erst gespeichert, noch NICHT gebucht!"
+        }
+      ]
+    },
+    {
+      catId: "inventur",
+      title: "2. Doppelte Artikel zusammenfassen",
+      sub: "Wenn mehrere Leute im gleichen Lager gezählt haben",
+      steps: [
+        {
+          title: "Inventuren nach Gruppe filtern",
+          where: "Vorgangsbearbeitung → Zentrale Dienste → Inventur → Inventur erfassen",
+          what: "Filtere oben nach eurer Inventur-Gruppe (z. B. 12.2026).",
+          warn: ""
+        },
+        {
+          title: "Rechtsklick → Zusammenfassen",
+          where: "Rechtsklick in die Liste → 'Gleiche Artikel zusammenfassen'",
+          what: "SaniVision rechnet doppelte Artikel automatisch zusammen, damit nichts doppelt gezählt wird.",
+          warn: "Immer VOR dem Verbuchen machen!"
+        }
+      ]
+    },
+    {
+      catId: "inventur",
+      title: "3. Nicht gezählte Artikel auf 0 setzen",
+      sub: "Differenz-Inventur (Nulldurchgang) anlegen",
+      steps: [
+        {
+          title: "Differenz-Inventur starten",
+          where: "Inventur erfassen → Button 'neu'",
+          what: "Trage Datum/Uhrzeit der Zählung (oder 1 Minute früher) und die Filiale ein.",
+          warn: ""
+        },
+        {
+          title: "Nummern der Zähl-Inventuren eintragen",
+          where: "Feld 'Artikel nicht in Inventur-Nr. von_bis'",
+          what: "Trage hier die Nummern eurer eingelesenen Inventuren ein, setze den Haken 'nur Artikel mit Bestand' und klicke Speichern.",
+          warn: ""
+        },
+        {
+          title: "Alle auf 0 setzen und übernehmen",
+          where: "Tab 'Artikel' → 'Daten erfassen' → 'Alle markieren'",
+          what: "Prüfe, dass bei Bestand '0' steht, klicke auf 'Alle markieren' und dann auf 'Speichern'.",
+          warn: ""
+        }
+      ]
+    },
+    {
+      catId: "inventur",
+      title: "4. Inventur endgültig verbuchen",
+      sub: "Die richtigen Schritte in der richtigen Reihenfolge",
+      steps: [
+        {
+          title: "ZUERST die Differenz-Inventur verbuchen",
+          where: "Vorgangsbearbeitung → Zentrale Dienste → Inventur → Inventur buchen",
+          what: "Markiere die Differenz-Inventur (Nulldurchgang) und klicke auf 'Verbuchen'. Bestätige alle Fragen mit Ja.",
+          warn: "UNBEDINGT ZUERST die Differenz-Inventur verbuchen – niemals umgekehrt!"
+        },
+        {
+          title: "DANACH die Zähl-Inventur verbuchen",
+          where: "Inventur buchen → Zähl-Inventur markieren → 'Verbuchen'",
+          what: "Markiere jetzt die richtige Zähl-Inventur und klicke auf 'Verbuchen' (wieder mit Ja bestätigen).",
+          warn: "Am besten abends nach Ladenschluss machen, weil der PC dabei viel rechnen muss."
+        }
+      ]
+    }
+  ];
+
+  let selectedCatId = null;
+  let currentFlow = null;
+  let currentStepIdx = 0;
+  let lastSavedFlowIdx = null;
+  let cameFromEditor = false;
+
+  // EIGENE ABLÄUFE IM BROWSER SPEICHERN
+  const STORAGE_KEY = "sanivision-helfer-eigene-ablaeufe";
+  let storageOk = true;
+
+  function loadOwnFlows() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(list)) {
+        list.forEach(f => {
+          if (f && f.catId && f.title && Array.isArray(f.steps)) {
+            flows.push({ ...f, own: true });
+          }
+        });
+      }
+    } catch (e) {
+      storageOk = false;
+    }
+  }
+
+  function saveOwnFlows() {
+    try {
+      const own = flows.filter(f => f.own).map(({ own, ...rest }) => rest);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(own));
+      return true;
+    } catch (e) {
+      storageOk = false;
+      return false;
+    }
+  }
+
+  function flowToCode(f) {
+    const { own, ...clean } = f;
+    return JSON.stringify(clean, null, 2) + ",";
+  }
+
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function hideAllViews() {
+    document.getElementById("view-home").classList.add("hidden");
+    document.getElementById("view-subtopics").classList.add("hidden");
+    document.getElementById("view-step").classList.add("hidden");
+    document.getElementById("view-editor").classList.add("hidden");
+  }
+
+  function goHome() {
+    hideAllViews();
+    document.getElementById("view-home").classList.remove("hidden");
+    renderMainTiles();
+  }
+
+  function renderMainTiles() {
+    const grid = document.getElementById("mainTilesGrid");
+    grid.innerHTML = mainCategories.map(cat => `
+      <div class="big-tile" onclick="openCategory('${cat.id}')">
+        <div class="tile-icon">${cat.icon}</div>
+        <div class="tile-title">${cat.title}</div>
+        <div class="tile-sub">${cat.sub}</div>
+      </div>
+    `).join("");
+  }
+
+  function openCategory(catId) {
+    selectedCatId = catId;
+    const cat = mainCategories.find(c => c.id === catId);
+    const matchingFlows = flows.filter(f => f.catId === catId);
+
+    hideAllViews();
+    document.getElementById("view-subtopics").classList.remove("hidden");
+    document.getElementById("subCategoryTitle").textContent = `${cat.icon} ${cat.title} – Was genau?`;
+
+    const subGrid = document.getElementById("subTilesGrid");
+    subGrid.innerHTML = matchingFlows.map((f, index) => {
+      const globalIdx = flows.indexOf(f);
+      return `
+        <div class="sub-tile" onclick="startFlow(${globalIdx})">
+          <div class="sub-tile-text">
+            <h3>${esc(f.title)}${f.own ? '<span class="own-badge">eigener Ablauf</span>' : ''}</h3>
+            <p>${esc(f.sub)}</p>
+          </div>
+          <div class="arrow-badge">Start →</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function backToSubtopics() {
+    if (cameFromEditor) {
+      openEditor(true);
+    } else if (selectedCatId) {
+      openCategory(selectedCatId);
+    } else {
+      goHome();
+    }
+  }
+
+  function startFlow(flowIndex) {
+    currentFlow = flows[flowIndex];
+    currentStepIdx = 0;
+    hideAllViews();
+    document.getElementById("view-step").classList.remove("hidden");
+    document.getElementById("stepTopicLabel").textContent = currentFlow.title;
+    renderCurrentStep();
+  }
+
+  function renderCurrentStep() {
+    const total = currentFlow.steps.length;
+    const done = currentStepIdx >= total;
+
+    document.getElementById("stepCardBox").classList.toggle("hidden", done);
+    document.getElementById("finishCardBox").classList.toggle("hidden", !done);
+
+    if (done) return;
+
+    const step = currentFlow.steps[currentStepIdx];
+    document.getElementById("stepCounterBadge").textContent = `Schritt ${currentStepIdx + 1} von ${total}`;
+    document.getElementById("stepTitle").textContent = step.title;
+    document.getElementById("stepWhere").textContent = step.where;
+    document.getElementById("stepWhat").textContent = step.what;
+
+    const warnEl = document.getElementById("stepWarn");
+    if (step.warn && step.warn.trim() !== "") {
+      warnEl.textContent = "⚠️ Achtung: " + step.warn;
+      warnEl.classList.remove("hidden");
+    } else {
+      warnEl.classList.add("hidden");
+    }
+
+    const nextBtn = document.getElementById("btnNextStep");
+    if (currentStepIdx === total - 1) {
+      nextBtn.textContent = "✅ Habe ich gemacht – Fertig!";
+    } else {
+      nextBtn.textContent = `✅ Habe ich gemacht – Weiter zu Schritt ${currentStepIdx + 2}`;
+    }
+
+    document.getElementById("btnPrevStep").style.visibility = currentStepIdx === 0 ? "hidden" : "visible";
+  }
+
+  function nextStep() {
+    currentStepIdx++;
+    renderCurrentStep();
+  }
+
+  function prevStep() {
+    if (currentStepIdx > 0) {
+      currentStepIdx--;
+      renderCurrentStep();
+    }
+  }
+
+  function openEditor(keepExport) {
+    cameFromEditor = false;
+    hideAllViews();
+    document.getElementById("view-editor").classList.remove("hidden");
+    const sel = document.getElementById("edCat");
+    const prev = sel.value;
+    sel.innerHTML = mainCategories.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join("");
+    if (prev) sel.value = prev;
+    if (!keepExport) {
+      document.getElementById("edExportBox").classList.add("hidden");
+    }
+    renderOwnList();
+  }
+
+  function renderOwnList() {
+    const box = document.getElementById("ownListBox");
+    const own = flows.map((f, i) => ({ f, i })).filter(x => x.f.own);
+    if (own.length === 0) { box.innerHTML = ""; return; }
+    box.innerHTML = `
+      <strong>Deine eigenen Abläufe (nur in diesem Browser gespeichert):</strong>
+      ${own.map(({ f, i }) => {
+        const cat = mainCategories.find(c => c.id === f.catId);
+        return `
+          <div class="own-item">
+            <div><b>${esc(f.title)}</b><br><span style="color:var(--muted); font-size:0.9rem;">${cat ? esc(cat.title) : ""} · ${f.steps.length} Schritte</span></div>
+            <div class="btn-row" style="margin-top:0;">
+              <button class="btn-secondary" onclick="showCodeFor(${i})">Code</button>
+              <button class="btn-danger" onclick="deleteOwnFlow(${i})">Löschen</button>
+            </div>
+          </div>`;
+      }).join("")}
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="showAllOwnCode()">📋 Code für alle eigenen Abläufe anzeigen</button>
+      </div>
+    `;
+  }
+
+  function showExport(code, msg) {
+    document.getElementById("edExportCode").textContent = code;
+    document.getElementById("edSavedMsg").innerHTML = msg;
+    document.getElementById("edExportBox").classList.remove("hidden");
+    document.getElementById("btnCopy").textContent = "📋 Code kopieren";
+    document.getElementById("edExportBox").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function showCodeFor(idx) {
+    lastSavedFlowIdx = idx;
+    document.getElementById("btnTest").classList.remove("hidden");
+    showExport(flowToCode(flows[idx]), `Code für <b>${esc(flows[idx].title)}</b>:`);
+  }
+
+  function showAllOwnCode() {
+    const code = flows.filter(f => f.own).map(flowToCode).join("\n");
+    document.getElementById("btnTest").classList.add("hidden");
+    showExport(code, "Code für alle eigenen Abläufe – alles zusammen in <code>flows</code> einfügen:");
+  }
+
+  function deleteOwnFlow(idx) {
+    const f = flows[idx];
+    if (!f || !f.own) return;
+    if (!confirm(`„${f.title}“ wirklich löschen?`)) return;
+    flows.splice(idx, 1);
+    saveOwnFlows();
+    lastSavedFlowIdx = null;
+    document.getElementById("edExportBox").classList.add("hidden");
+    renderOwnList();
+  }
+
+  function copyExportCode() {
+    const code = document.getElementById("edExportCode").textContent;
+    const btn = document.getElementById("btnCopy");
+    const done = () => { btn.textContent = "✅ Kopiert!"; };
+    const fallback = () => {
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "Bitte Code markieren und kopieren"; }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(code).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function testLastFlow() {
+    if (lastSavedFlowIdx === null) return;
+    selectedCatId = flows[lastSavedFlowIdx].catId;
+    startFlow(lastSavedFlowIdx);
+    cameFromEditor = true;
+  }
+
+  function saveNewFlow() {
+    const catId = document.getElementById("edCat").value;
+    const title = document.getElementById("edTitle").value.trim();
+    const sub = document.getElementById("edSub").value.trim() || "Schritt für Schritt";
+    const lines = document.getElementById("edSteps").value.trim();
+
+    if (!title || !lines) {
+      alert("Bitte Titel und mindestens einen Schritt eintragen.");
+      return;
+    }
+
+    const steps = lines.split("\n").map(line => {
+      const p = line.split("|").map(x => x.trim());
+      return {
+        title: p[0] || "Schritt",
+        where: p[1] || "SaniVision",
+        what: p[2] || p[0] || "",
+        warn: p[3] || ""
+      };
+    }).filter(s => s.title);
+
+    const newFlow = { catId, title, sub, steps, own: true };
+    flows.push(newFlow);
+    lastSavedFlowIdx = flows.length - 1;
+    const stored = saveOwnFlows();
+
+    document.getElementById("edTitle").value = "";
+    document.getElementById("edSub").value = "";
+    document.getElementById("edSteps").value = "";
+
+    document.getElementById("btnTest").classList.remove("hidden");
+    showExport(
+      flowToCode(newFlow),
+      stored
+        ? "✅ Gespeichert. Der Ablauf bleibt in diesem Browser erhalten, auch nach dem Neuladen. Damit alle ihn sehen, den Code unten auf GitHub einfügen."
+        : "⚠️ Konnte im Browser nicht dauerhaft speichern (z. B. privates Fenster). Bitte den Code jetzt kopieren – nach dem Neuladen ist der Ablauf weg."
+    );
+    renderOwnList();
+  }
+
+  // Start
+  loadOwnFlows();
+  goHome();
+</script>
+</body>
+</html>
